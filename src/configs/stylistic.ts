@@ -101,8 +101,9 @@ export default async function stylisticConfig(
         '@stylistic/jsx-curly-newline': 'error',
         '@stylistic/jsx-curly-spacing': ['error', 'never'],
         '@stylistic/jsx-equals-spacing': 'error',
-        '@stylistic/jsx-first-prop-new-line': 'error',
-        '@stylistic/jsx-function-call-newline': ['error', 'multiline'],
+        // My style is to place each attribute in JSX on its own line, which makes it easier to read.
+        '@stylistic/jsx-first-prop-new-line': ['error', 'multiprop'],
+        '@stylistic/jsx-function-call-newline': ['error', 'always'],
         '@stylistic/jsx-indent-props': ['error', 2],
         '@stylistic/jsx-max-props-per-line': [
           'error',
