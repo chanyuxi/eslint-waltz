@@ -4,6 +4,8 @@
 
 # @chanyuxi/eslint-waltz
 
+Features: `Minimalist`, `convenient`, `universal`, `extensive`
+
 Less configuration, more consistent code. Every preset reflects my own best practices.
 
 ## `js`
@@ -30,6 +32,7 @@ export default waltz({
 ## `stylistic`
 
 Style rules are always on. Use `overrides` to raise the default limit of one JSX prop per line to two.
+In most cases, however, you simply need to set it to `true`; it will work perfectly and aligns with my best practices.
 
 ```ts
 export default waltz({
