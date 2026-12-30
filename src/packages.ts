@@ -165,6 +165,23 @@ export function importVitestPlugin() {
   )
 }
 
+export function importYmlParser() {
+  return importPeer(
+    'yaml-eslint-parser',
+    'YAML support',
+    () => import('yaml-eslint-parser'),
+  )
+}
+
+export function importYmlPlugin() {
+  return importDefaultAs(
+    'eslint-plugin-yml',
+    'YAML support',
+    () => import('eslint-plugin-yml'),
+    d => d as ESLint.Plugin,
+  )
+}
+
 function importDefault<T>(
   moduleName: string,
   featureName: string,

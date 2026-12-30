@@ -15,6 +15,7 @@ import {
   tailwindcssConfig,
   tsConfig,
   vitestConfig,
+  ymlConfig,
 } from './configs'
 import { resolveFileScopes } from './internal/files'
 
@@ -100,6 +101,14 @@ export default async function waltz(
       vitestConfig(
         options.vitest === true ? {} : options.vitest,
         scriptScope,
+      ),
+    )
+  }
+
+  if (options.yml !== false) {
+    configs.push(
+      ymlConfig(
+        options.yml === true || options.yml === undefined ? {} : options.yml,
       ),
     )
   }

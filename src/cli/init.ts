@@ -35,6 +35,7 @@ const features = [
   'tailwindcss',
   'gitignore',
   'vitest',
+  'yml',
 ] as const
 const eslintConfigFiles = [
   'eslint.config.ts',
@@ -122,6 +123,7 @@ export async function runInit(runtime: InitRuntime): Promise<void> {
 
       if (!shouldReplace) {
         prompts.cancel('Initialization cancelled.')
+
         return
       }
     }
@@ -147,11 +149,13 @@ export async function runInit(runtime: InitRuntime): Promise<void> {
         missingDependencies.map(({ spec }) => spec).join('\n'),
         'Dependencies to install',
       )
+
       shouldInstall = await prompts.confirm('Install these dependencies?', true)
     }
 
     if (shouldInstall) {
       const install = runtime.install ?? installDependencies
+
       await install(
         selections.packageManager,
         missingDependencies.map(({ spec }) => spec),
@@ -160,6 +164,7 @@ export async function runInit(runtime: InitRuntime): Promise<void> {
     }
 
     const configPath = join(cwd, 'eslint.config.ts')
+
     await writeFile(configPath, createConfig(selections), 'utf8')
 
     for (const fileName of existingConfigs) {
@@ -174,6 +179,7 @@ export async function runInit(runtime: InitRuntime): Promise<void> {
 
     if (selections.vscode) {
       const result = await syncVSCodeSettings(cwd)
+
       completed.push(
         result.changed
           ? `Updated ${result.filePath}`
@@ -197,6 +203,7 @@ export async function runInit(runtime: InitRuntime): Promise<void> {
   catch (error) {
     if (error instanceof PromptCancelledError) {
       prompts.cancel('Initialization cancelled.')
+
       return
     }
 
@@ -227,6 +234,7 @@ async function collectSelections(
       { label: 'Tailwind CSS', value: 'tailwindcss' },
       { label: '.gitignore', value: 'gitignore' },
       { label: 'Vitest', value: 'vitest' },
+      { hint: 'default', label: 'YAML', value: 'yml' },
     ],
     await detectInitialFeatures(cwd, installed),
   )
@@ -334,6 +342,10 @@ function createConfig(selections: InitSelections): string {
     options.push('  vitest: true,')
   }
 
+  if (!features.has('yml')) {
+    options.push('  yml: false,')
+  }
+
   const invocation = options.length === 0
     ? 'waltz()'
     : `waltz({\n${options.join('\n')}\n})`
@@ -345,7 +357,7 @@ async function detectInitialFeatures(
   cwd: string,
   installed: Set<string>,
 ): Promise<Feature[]> {
-  const initial: Feature[] = ['json', 'imports', 'perfectionist']
+  const initial: Feature[] = ['json', 'imports', 'perfectionist', 'yml']
 
   if (
     installed.has('typescript')
@@ -379,6 +391,7 @@ async function detectPackageManager(
   projectPackage: ProjectPackage,
 ): Promise<PackageManager> {
   const configured = projectPackage.packageManager?.split('@')[0]
+
   if (isPackageManager(configured)) {
     return configured
   }
@@ -403,6 +416,7 @@ async function detectPackageManager(
 async function fileExists(filePath: string): Promise<boolean> {
   try {
     await access(filePath)
+
     return true
   }
   catch {
@@ -479,6 +493,10 @@ function getRequiredDependencies(
 
   if (features.has('json')) {
     names.push('eslint-plugin-jsonc', 'jsonc-eslint-parser')
+  }
+
+  if (features.has('yml')) {
+    names.push('eslint-plugin-yml', 'yaml-eslint-parser')
   }
 
   if (features.has('perfectionist')) {

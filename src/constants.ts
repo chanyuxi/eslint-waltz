@@ -4,6 +4,7 @@ export const VITEST_JS_FILES = '**/*.{test,spec}.?([cm])js?(x)'
 export const VITEST_TS_FILES = '**/*.{test,spec}.?([cm])ts?(x)'
 
 export const JSON_FILES = '**/*.{json,json5,jsonc}'
+export const YAML_FILES = '**/*.{yaml,yml}'
 
 export const PACKAGE_JSON_FILES = ['**/package.json']
 

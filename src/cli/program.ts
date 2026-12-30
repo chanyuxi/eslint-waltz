@@ -25,17 +25,21 @@ export async function runCli(
 
   if ((command === '--help' || command === '-h') && rest.length === 0) {
     printHelp(output)
+
     return 0
   }
 
   if (command === 'version' && rest.length === 0) {
     const metadata = runtime.metadata ?? await readPackageMetadata()
+
     output.write(`${metadata.version}\n`)
+
     return 0
   }
 
   if (command === 'init' && rest.length === 0) {
     const metadata = runtime.metadata ?? await readPackageMetadata()
+
     await runInit({
       cwd: runtime.cwd,
       input: runtime.input,
@@ -44,10 +48,12 @@ export async function runCli(
       output,
       prompts: runtime.prompts,
     })
+
     return 0
   }
 
   printHelp(output)
+
   return 1
 }
 

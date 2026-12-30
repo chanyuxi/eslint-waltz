@@ -1,7 +1,7 @@
 import commonjs from '@rollup/plugin-commonjs'
 import nodeResolver from '@rollup/plugin-node-resolve'
 import typescript from '@rollup/plugin-typescript'
-import { defineConfig } from 'rollup'
+import { defineConfig, type Plugin } from 'rollup'
 import dtsPlugin from 'rollup-plugin-dts'
 
 const external = [
@@ -11,6 +11,8 @@ const external = [
   '@stylistic/eslint-plugin',
   'eslint-plugin-jsonc',
   'jsonc-eslint-parser',
+  'eslint-plugin-yml',
+  'yaml-eslint-parser',
   'eslint-plugin-import-x',
   'eslint-plugin-perfectionist',
   'eslint-plugin-react-x',
@@ -55,7 +57,7 @@ export default defineConfig([
   },
 ])
 
-function markGeneratedTypesNoCheck() {
+function markGeneratedTypesNoCheck(): Plugin {
   return {
     // eslint-typegen can emit pattern index signatures that TypeScript rejects
     // even though the generated rule option types are valid at runtime.

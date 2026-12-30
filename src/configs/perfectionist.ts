@@ -90,6 +90,7 @@ function getRuleOptions(rule: unknown): Record<string, unknown> {
   }
 
   const options = rule[1]
+
   return typeof options === 'object'
     && options !== null
     && !Array.isArray(options)

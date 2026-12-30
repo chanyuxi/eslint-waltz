@@ -4,96 +4,126 @@
 
 # @chanyuxi/eslint-waltz
 
-Composable ESLint flat config for JavaScript, TypeScript, JSONC, imports, React, Tailwind CSS, Perfectionist, and Vitest.
+Less configuration, more consistent code. Every preset reflects my own best practices.
 
-Requires Node.js `>=20.19.0`.
+## `js`
 
-## Quick start
-
-Run the interactive initializer from your project root:
-
-```bash
-pnpm dlx @chanyuxi/eslint-waltz init
-```
-
-The initializer detects your package manager and existing dependencies, creates
-`eslint.config.ts`, installs missing dependencies for the selected features,
-and can configure ESLint fix-on-save in VS Code while preserving existing
-settings and comments.
-
-If the package is already installed, use its local binary:
-
-```bash
-pnpm exec eslint-waltz init
-```
-
-## Configuration
+ESLint's recommended JavaScript rules are always on. Add browser globals so ESLint recognizes `window` and `document`.
 
 ```ts
 // eslint.config.ts
 import waltz from '@chanyuxi/eslint-waltz'
 
-export default waltz({
-  ts: true,
-  react: true,
-})
+export default waltz({ js: { globals: ['browser'] } })
 ```
 
-The default configuration includes JavaScript, stylistic rules, JSONC,
-import validation, and Perfectionist's `recommended-alphabetical` preset.
-Optional modules are enabled with `ts`, `react`, `tailwindcss`, `gitignore`,
-and `vitest`. All options are fully typed.
+## `ts`
 
-## CLI
-
-```bash
-eslint-waltz init     # create or update eslint.config.ts
-eslint-waltz version  # print the installed version
-```
-
-Use `eslint-waltz --help` to see the available commands. VS Code
-fix-on-save synchronization is part of `init`.
-
-## Advanced options
-
-### TypeScript scope
-
-`ts.files` limits the TypeScript files included by modules that automatically
-support TypeScript. JavaScript files keep their normal scope, and a module's
-own `files` option can narrow or override it. Vitest also intersects its test
-patterns with this scope.
+Set `ts: true` to enable the recommended TypeScript rules, or use `files` to limit them to specific paths.
 
 ```ts
 export default waltz({
-  ts: { files: ['src/**/*.ts'] },
-  react: true,
+  ts: { files: ['src/**/*.{ts,tsx}'] },
 })
 ```
 
-### Module resolution
+## `stylistic`
 
-Potentially expensive module-resolution rules are disabled by default. Enable
-only the rules you need:
+Style rules are always on. Use `overrides` to raise the default limit of one JSX prop per line to two.
 
 ```ts
 export default waltz({
-  imports: {
+  react: true,
+  stylistic: {
     overrides: {
-      'imports/named': 'error',
-      'imports/namespace': 'error',
+      '@stylistic/jsx-max-props-per-line': ['error', { maximum: 2 }],
     },
   },
 })
 ```
 
-### React settings
+## `imports`
+
+Waltz checks imports and exports by default. Enable `imports/named` to check that each named import exists in the source module.
 
 ```ts
 export default waltz({
-  react: {
+  imports: { overrides: { 'imports/named': 'error' } },
+})
+```
+
+## `perfectionist`
+
+Waltz sorts alphabetically by default. Switch to natural sorting to put `item2` before `item10`.
+
+```ts
+export default waltz({
+  perfectionist: { preset: 'recommended-natural' },
+})
+```
+
+## `json`
+
+Waltz checks JSON, JSON5 and JSONC by default. Turn off `jsonc/no-comments` to allow comments.
+
+```ts
+export default waltz({
+  json: { overrides: { 'jsonc/no-comments': 'off' } },
+})
+```
+
+## `yml`
+
+Waltz checks `.yml` and `.yaml` files by default. Install `eslint-plugin-yml` and `yaml-eslint-parser`, or set `yml: false` to skip YAML.
+
+```ts
+export default waltz({
+  yml: { overrides: { 'yml/no-empty-key': 'warn' } },
+})
+```
+
+## `react`
+
+Enable React rules for components, hooks and JSX. Pair `react` with `ts` to include TSX files.
+
+```ts
+export default waltz({ react: true, ts: true })
+```
+
+## `tailwindcss`
+
+Point `cssConfigPath` to the stylesheet that imports Tailwind CSS v4 to check class order and detect conflicting classes.
+
+```ts
+export default waltz({
+  tailwindcss: {
     settings: {
-      'react-x': { importSource: 'preact' },
+      tailwindcss: { cssConfigPath: './src/styles.css' },
     },
   },
 })
+```
+
+## `vitest`
+
+Enable Vitest globals and recommended rules for `*.test.*` and `*.spec.*` files. Add `ts: true` for TypeScript tests.
+
+```ts
+export default waltz({ vitest: true })
+```
+
+## `gitignore`
+
+Set `gitignore: true` to honor `.gitignore`. Use `strict: false` if the file may be missing.
+
+```ts
+export default waltz({ gitignore: { strict: false } })
+```
+
+## `globalIgnores`
+
+Exclude matching files and directories from all ESLint checks.
+
+```ts
+export default waltz({ globalIgnores: ['dist/**', 'generated/**'] })
 ```

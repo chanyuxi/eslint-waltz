@@ -21,6 +21,7 @@ function isMissingPeerError(error: unknown, moduleName: string): boolean {
   }
 
   const candidate = error as { code?: unknown, message?: unknown }
+
   return (
     candidate.code === 'ERR_MODULE_NOT_FOUND'
     && typeof candidate.message === 'string'

@@ -1,5 +1,11 @@
 # @chanyuxi/eslint-waltz
 
+## 1.5.1
+
+### Patch Changes
+
+- Update some default styles.
+
 ## 1.5.0
 
 ### Minor Changes

@@ -26,6 +26,7 @@ export async function syncVSCodeSettings(
   const filePath = join(vscodeDirectory, 'settings.json')
 
   let originalSource: string | undefined
+
   try {
     originalSource = await readFile(filePath, 'utf8')
   }
@@ -67,6 +68,7 @@ export async function syncVSCodeSettings(
   }
 
   const changed = originalSource !== source
+
   if (changed) {
     await mkdir(vscodeDirectory, { recursive: true })
     await writeFile(filePath, source, 'utf8')

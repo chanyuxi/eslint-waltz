@@ -15,6 +15,7 @@ test('script-only features do not match TypeScript unless enabled', async () => 
     javascriptOnly,
     'waltz/imports/rules',
   )
+
   expect(javascriptImportRules?.files).toEqual([JS_FILES])
 
   const withTypeScript = await waltz({ ts: true })
@@ -22,6 +23,7 @@ test('script-only features do not match TypeScript unless enabled', async () => 
     withTypeScript,
     'waltz/imports/rules',
   )
+
   expect(typescriptImportRules?.files).toEqual([JS_FILES, TS_FILES])
 })
 
@@ -100,5 +102,6 @@ test('TypeScript configuration parses TypeScript files', async () => {
       message.message.startsWith('Parsing error:'),
     ),
   ).toBe(false)
+
   expect(result.messages.some(message => message.ruleId === 'no-var')).toBe(true)
 })

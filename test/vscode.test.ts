@@ -35,13 +35,16 @@ test('syncs and preserves VS Code settings', async () => {
     expect(
       settings['editor.codeActionsOnSave']['source.fixAll.eslint'],
     ).toBe('explicit')
+
     expect(
       settings['editor.codeActionsOnSave']['source.organizeImports'],
     ).toBe('explicit')
+
     expect(settings['files.trimTrailingWhitespace']).toBe(true)
     expect(source).toMatch(/Keep unrelated settings and comments/)
 
     const second = await syncVSCodeSettings(cwd)
+
     expect(second.changed).toBe(false)
   }
   finally {

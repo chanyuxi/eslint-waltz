@@ -15,6 +15,7 @@ export type {
   UnresolvedLinterConfig,
   VitestOptions,
   WaltzOptions,
+  YmlOptions,
 } from './types'
 
 export default waltz

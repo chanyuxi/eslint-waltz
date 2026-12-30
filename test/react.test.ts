@@ -16,6 +16,7 @@ test('React TypeScript exceptions do not disable rules for JavaScript', async ()
   expect(
     reactRules?.rules?.['@eslint-react/dom/no-unknown-property'],
   ).toBe('warn')
+
   expect(reactTypeScriptRules?.files).toEqual([TS_FILES])
   expect(
     reactTypeScriptRules?.rules?.['@eslint-react/dom/no-unknown-property'],

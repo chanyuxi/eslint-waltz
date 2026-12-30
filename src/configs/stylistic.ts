@@ -7,6 +7,9 @@ import {
 } from '../internal/files'
 import { importStylisticPlugin } from '../packages'
 
+// Allow compact small objects while keeping larger or already-multiline ones one property per line.
+const objectLayout = { consistent: true, minProperties: 6, multiline: true }
+
 export default async function stylisticConfig(
   options: StylisticOptions = {},
   scriptScope: ScriptScope,
@@ -107,7 +110,7 @@ export default async function stylisticConfig(
         '@stylistic/jsx-indent-props': ['error', 2],
         '@stylistic/jsx-max-props-per-line': [
           'error',
-          { maximum: 1, when: 'multiline' },
+          { maximum: 1, when: 'always' },
         ],
         '@stylistic/jsx-one-expression-per-line': [
           'error',
@@ -193,11 +196,38 @@ export default async function stylisticConfig(
         '@stylistic/no-tabs': 'error',
         '@stylistic/no-trailing-spaces': 'error',
         '@stylistic/no-whitespace-before-property': 'error',
+
+        // Rule of thumb
+        '@stylistic/object-curly-newline': [
+          'error',
+          {
+            ObjectExpression: objectLayout,
+            ObjectPattern: objectLayout,
+          },
+        ],
         '@stylistic/object-curly-spacing': ['error', 'always'],
         '@stylistic/operator-linebreak': ['error', 'before'],
         '@stylistic/padded-blocks': [
           'error',
           { blocks: 'never', classes: 'never', switches: 'never' },
+        ],
+
+        // Rule of thumb
+        '@stylistic/padding-line-between-statements': [
+          'error',
+          { blankLine: 'always', next: '*', prev: ['const', 'let', 'var'] },
+          {
+            blankLine: 'any',
+            next: ['const', 'let', 'var'],
+            prev: ['const', 'let', 'var'],
+          },
+          { blankLine: 'always', next: 'return', prev: '*' },
+          { blankLine: 'always', next: '*', prev: 'multiline-expression' },
+          {
+            blankLine: 'always',
+            next: ['for', 'if', 'switch', 'try', 'while', 'function'],
+            prev: '*',
+          },
         ],
         '@stylistic/quote-props': ['error', 'consistent-as-needed'],
         '@stylistic/quotes': [

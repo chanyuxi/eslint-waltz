@@ -10,6 +10,7 @@ import { configByName } from './helpers'
 
 test('Vitest rules can be enabled for test files', async () => {
   const defaults = await waltz()
+
   expect(configByName(defaults, 'waltz/vitest/setup')).toBeUndefined()
 
   const configs = await waltz({ vitest: true })
@@ -22,6 +23,7 @@ test('Vitest rules can be enabled for test files', async () => {
   expect(rules?.rules?.['vitest/no-focused-tests']).toBe('error')
 
   const withTypeScript = await waltz({ ts: true, vitest: true })
+
   expect(configByName(withTypeScript, 'waltz/vitest/setup')?.files).toEqual([
     VITEST_JS_FILES,
     VITEST_TS_FILES,

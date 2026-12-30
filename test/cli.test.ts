@@ -43,6 +43,7 @@ test('only exposes the version and init commands', async () => {
 
   expect(await runCli(['version'], { metadata, output: versionOutput.stream }))
     .toBe(0)
+
   expect(versionOutput.read()).toBe('1.4.0\n')
 
   expect(await runCli(['sync-vscode'], { output: helpOutput.stream })).toBe(1)
@@ -69,6 +70,7 @@ test('initializes the config, dependencies, and VS Code settings', async () => {
         packageManager: 'pnpm@10.4.1',
       }),
     )
+
     await writeFile(join(cwd, '.gitignore'), 'node_modules\n')
     await mkdir(join(cwd, '.vscode'))
     await writeFile(
@@ -80,6 +82,7 @@ test('initializes the config, dependencies, and VS Code settings', async () => {
       confirm: async () => true,
       multiselect: async (_message, _choices, initial) => {
         initialFeatures = initial
+
         return [
           'json',
           'perfectionist',
@@ -92,6 +95,7 @@ test('initializes the config, dependencies, and VS Code settings', async () => {
       select: async (message, _choices, initial) => {
         if (message.startsWith('Which package manager')) {
           initialPackageManager = initial
+
           return initial
         }
 
@@ -112,11 +116,13 @@ test('initializes the config, dependencies, and VS Code settings', async () => {
       'json',
       'imports',
       'perfectionist',
+      'yml',
       'typescript',
       'react',
       'gitignore',
       'vitest',
     ])
+
     expect(initialPackageManager).toBe('pnpm')
     expect(await readFile(join(cwd, 'eslint.config.ts'), 'utf8')).toBe(
       `import waltz from '@chanyuxi/eslint-waltz'
@@ -128,9 +134,11 @@ export default waltz({
   react: true,
   ts: true,
   vitest: true,
+  yml: false,
 })
 `,
     )
+
     expect(installed).toHaveLength(1)
     expect(installed[0]).toContain('jiti@^2.7.0')
     expect(installed[0]).toContain('@chanyuxi/eslint-waltz@1.4.0')
@@ -141,8 +149,10 @@ export default waltz({
     const settings = parse(
       await readFile(join(cwd, '.vscode', 'settings.json'), 'utf8'),
     )
+
     expect(settings['editor.codeActionsOnSave']['source.fixAll.eslint'])
       .toBe('explicit')
+
     expect(settings['files.trimTrailingWhitespace']).toBe(true)
   }
   finally {
@@ -162,6 +172,7 @@ test('preserves an existing config when replacement is declined', async () => {
 
     expect(await readFile(join(cwd, 'eslint.config.js'), 'utf8'))
       .toBe('export default []\n')
+
     await expect(readFile(join(cwd, 'eslint.config.ts'), 'utf8'))
       .rejects.toMatchObject({ code: 'ENOENT' })
   }

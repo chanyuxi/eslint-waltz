@@ -28,6 +28,7 @@ test('imports are enabled by default and can be disabled', async () => {
     explicitlyEnabled,
     'waltz/imports/rules',
   )
+
   expect(explicitlyEnabledRules?.rules?.['imports/named']).toBe('error')
   expect(explicitlyEnabledRules?.rules?.['imports/namespace']).toBe('error')
 
@@ -38,9 +39,11 @@ test('imports are enabled by default and can be disabled', async () => {
   const defaultFileConfig = await defaultEslint.calculateConfigForFile(
     'src/example.js',
   )
+
   expect(ruleSeverity(defaultFileConfig?.rules?.['imports/order'])).toBe(0)
 
   const disabled = await waltz({ imports: false })
+
   expect(configByName(disabled, 'waltz/imports/setup')).toBeUndefined()
 
   const withoutPerfectionist = await waltz({ perfectionist: false })
@@ -52,6 +55,7 @@ test('imports are enabled by default and can be disabled', async () => {
     = await withoutPerfectionistEslint.calculateConfigForFile(
       'src/example.js',
     )
+
   expect(
     withoutPerfectionistFileConfig?.rules?.['imports/order'],
   ).toBeDefined()
@@ -121,6 +125,7 @@ import type { TypeOnly } from '@/types'
       const [result] = await eslint.lintText(source, {
         filePath: 'src/example.ts',
       })
+
       return result.output
     }),
   )
@@ -135,5 +140,6 @@ import { internal } from '@/internal'
 
 import { local } from '../local'
 `
+
   expect(outputs).toEqual([expected, expected])
 })

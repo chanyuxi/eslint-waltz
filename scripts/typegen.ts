@@ -18,6 +18,7 @@ import {
   importTailwindcssPlugin,
   importTypeScriptPlugin,
   importVitestPlugin,
+  importYmlPlugin,
 } from '../src/packages'
 
 const pluginImporters: Record<string, () => Promise<ESLint.Plugin>> = {
@@ -34,6 +35,7 @@ const pluginImporters: Record<string, () => Promise<ESLint.Plugin>> = {
   'perfectionist': importPerfectionistPlugin,
   'tailwindcss': importTailwindcssPlugin,
   'vitest': importVitestPlugin,
+  'yml': importYmlPlugin,
 }
 
 const plugins: Record<string, ESLint.Plugin> = {}

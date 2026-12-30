@@ -231,7 +231,19 @@ export interface WaltzOptions {
    * @see https://github.com/vitest-dev/eslint-plugin-vitest
    */
   vitest?: boolean | VitestOptions
+  /**
+   * Enable linting for YAML files.
+   *
+   * The recommended `eslint-plugin-yml` rules are applied by default. Pass
+   * an options object to change the file scope or override rules.
+   *
+   * @default true
+   * @see https://github.com/ota-meshi/eslint-plugin-yml
+   */
+  yml?: boolean | YmlOptions
 }
+
+export type YmlOptions = SharedOptions
 
 type Arraiable<T> = Array<T> | T
 
