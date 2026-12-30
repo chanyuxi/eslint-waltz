@@ -22,4 +22,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm build
+      - name: Load the built config in a fresh Node.js process
+        run: node --input-type=module -e "import waltz from '@chanyuxi/eslint-waltz'; await waltz()"
       - run: pnpm exec npm pack --dry-run --json --ignore-scripts

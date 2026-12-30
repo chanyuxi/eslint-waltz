@@ -5,6 +5,7 @@ import { defineConfig, type Plugin } from 'rollup'
 import dtsPlugin from 'rollup-plugin-dts'
 
 const external = [
+  'eslint',
   '@eslint/js',
   'eslint-config-flat-gitignore',
   'typescript-eslint',

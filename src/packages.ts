@@ -22,7 +22,11 @@ export function importGitignoreSeek() {
   )
 }
 
-export function importImportXPlugin() {
+export async function importImportXPlugin() {
+  // Load ESLint first so its require('minimatch') cannot race import-x's
+  // ESM import of the same module on Node.js 20.19.0.
+  await import('eslint')
+
   return importDefault(
     'eslint-plugin-import-x',
     'Import validation',
