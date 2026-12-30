@@ -1,5 +1,17 @@
 # @chanyuxi/eslint-waltz
 
+## 1.6.0
+
+### Minor Changes
+
+- Add YAML linting via eslint-plugin-yml with recommended rules enabled by default.
+
+### Patch Changes
+
+- Tighten default stylistic rules for object layout, statement spacing and JSX props.
+- Upgrade lint plugins and tooling dependencies to their latest compatible versions.
+- Keep YAML dependencies external in the build and generate types for YAML rule overrides.
+
 ## 1.5.1
 
 ### Patch Changes
