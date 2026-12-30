@@ -1,5 +1,11 @@
 # @chanyuxi/eslint-waltz
 
+## 1.6.1
+
+### Patch Changes
+
+- Fix a module loading error when initializing import rules on Node.js 20.19.0.
+
 ## 1.6.0
 
 ### Minor Changes
